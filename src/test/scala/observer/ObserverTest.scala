@@ -2,27 +2,10 @@ package cl.uchile.dcc
 package observer
 
 import acciones.Atacar
-import jugadores.{Jugador, Player}
-import unidades.{Caballero, Enemigo, Unidad}
+import jugadores.{Jugador}
+import unidades.{Caballero, Enemigo}
 import utilizables.Espada
 
-
-class ObservadorDeUnidades extends Observer[Unidad]:
-  var notificaciones: Int = 0
-  var ultima: Option[Unidad] = None
-
-  override def update(subject: Subject[Unidad], response: Unidad): Unit =
-    notificaciones += 1
-    ultima = Some(response)
-
-
-class ObservadorDeJugadores extends Observer[Player]:
-  var notificaciones: Int = 0
-  var ultimo: Option[Player] = None
-
-  override def update(subject: Subject[Player], response: Player): Unit =
-    notificaciones += 1
-    ultimo = Some(response)
 
 class ObserverTest extends munit.FunSuite:
   var knight: Caballero = null

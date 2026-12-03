@@ -233,3 +233,13 @@ class GameControllerTest extends munit.FunSuite:
     assert(acciones(0).nombre =="Atacar")
     assert(acciones(1).nombre =="Moverse")
 
+  test("segundo aviso de derrota no cambia el mensaje de fin"):
+    val heroes = new Jugador("Heroes")
+    val enemigos = new Jugador("Enemigos")
+    game.update(enemigos, enemigos)
+    game.update(heroes, heroes)
+    assert(game.juegoTerminado)
+    assert(game.ultimoMensaje == Some("Fin del juego: Enemigos fue derrotado"))
+
+
+

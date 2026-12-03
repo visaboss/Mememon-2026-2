@@ -8,4 +8,4 @@ package excepciones
  *
  * */
 
-class missingWeaponException(message:String,cause:Throwable=null) extends InvalidActionException(message, cause)
+class MissingWeaponException(message:String, cause:Throwable=null) extends InvalidActionException(message, cause)

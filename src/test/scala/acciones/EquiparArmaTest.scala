@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package acciones
 import utilizables.{Espada,Daga,Arco,Varita,Baston, Fortaleza}
 import unidades.{Caballero, Enemigo, MagoNegro, Arquero, Ladron, MagoBlanco}
-import excepciones.{InvalidActionException,InvalidTargetException, invalidWeaponException}
+import excepciones.{InvalidActionException,InvalidTargetException, InvalidWeaponException}
 class EquiparArmaTest extends munit.FunSuite:
   var knight: Caballero = null
   var sword: Espada = null
@@ -48,7 +48,7 @@ class EquiparArmaTest extends munit.FunSuite:
 
   test("personaje no puede equiparse arma que su clase no permite"):
     knight.agregarUtilizable(baston)
-    intercept[invalidWeaponException]{
+    intercept[InvalidWeaponException]{
       knight.doAction(knight.buscarAccion("Equipar arma").get, baston)
     }
     assert(knight.slotArma == None)

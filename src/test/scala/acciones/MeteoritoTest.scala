@@ -2,9 +2,9 @@ package cl.uchile.dcc
 package acciones
 
 import unidades.{MagoNegro, Enemigo, MagoBlanco}
-import utilizables.{Varita}
+import utilizables.Varita
 import mapajuego.Panel
-import excepciones.{InvalidTargetException, InvalidActionException, insufficienteManaException}
+import excepciones.{InvalidTargetException, InvalidActionException, InsufficienteManaException}
 
 class MeteoritoTest extends munit.FunSuite:
   var meteorito: Meteorito = null
@@ -48,7 +48,7 @@ class MeteoritoTest extends munit.FunSuite:
 
   test("sin mana suficiente no se lanza meteorito"):
     black.manaPoints = 40
-    intercept[insufficienteManaException]{
+    intercept[InsufficienteManaException]{
       black.doAction(meteorito, panel)
     }
     assert(enemyOne.hpPoints == 100)

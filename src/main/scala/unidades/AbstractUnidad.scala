@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package unidades
 import acciones.{AbstractTarget, Accion,Target}
 import mapajuego.Panel
-import excepciones.defeatedUnitException
+import excepciones.DefeatedUnitException
 import observer.Observer
 import scala.collection.mutable
 
@@ -12,7 +12,7 @@ abstract class AbstractUnidad(override val nombre: String, var hpPoints: Int,
   extends AbstractTarget, Unidad:
 
   /** Puntos de vida maximos: la vida con la que se creó la unidad. */
-  val maxHpPoints: Int = hpPoints
+  override val maxHpPoints: Int = hpPoints
 
   var panelActual: Option[Panel] = None
 
@@ -32,14 +32,14 @@ abstract class AbstractUnidad(override val nombre: String, var hpPoints: Int,
 
   override def doAction(accion: Accion, objetivo: Target): Boolean =
     if estaDerrotada then
-      throw new defeatedUnitException(s"$nombre no tiene puntos de vida")
+      throw new DefeatedUnitException(s"$nombre no tiene puntos de vida")
     ejecutar(accion, objetivo)
 
   protected def ejecutar(accion: Accion, target: Target): Boolean
 
   protected def verificarRecibe() : Unit =
     if estaDerrotada then
-      throw new defeatedUnitException(s"$nombre derrotado, no recibir acciones")
+      throw new DefeatedUnitException(s"$nombre derrotado, no recibir acciones")
 
 
   override def buscarAccion(nombreAccion: String): Option[Accion] =
@@ -66,7 +66,7 @@ abstract class AbstractUnidad(override val nombre: String, var hpPoints: Int,
     perderVida(danio)
 
 
-  def curar(cantidad: Int): Unit =
+  override def curar(cantidad: Int): Unit =
     hpPoints = hpPoints + cantidad
     if hpPoints > maxHpPoints then hpPoints = maxHpPoints
 

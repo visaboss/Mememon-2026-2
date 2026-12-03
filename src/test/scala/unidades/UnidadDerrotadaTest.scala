@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package unidades
 
 import acciones.{Atacar, Curacion, Moverse, Purificacion, Trueno}
-import excepciones.defeatedUnitException
+import excepciones.DefeatedUnitException
 import mapajuego.Panel
 import utilizables.{Baston, Espada, Varita}
 
@@ -32,23 +32,23 @@ class UnidadDerrotadaTest extends munit.FunSuite:
 
   test("Un personaje sin vida no puede actuar"):
     caballero.hpPoints = 0
-    intercept[defeatedUnitException](caballero.doAction(atacar, enemigo))
+    intercept[DefeatedUnitException](caballero.doAction(atacar, enemigo))
     assert(enemigo.hpPoints == 100)
 
   test("Un enemigo sin vida no puede actuar, y el mensaje explica el motivo"):
     enemigo.hpPoints = 0
-    val error = intercept[defeatedUnitException](enemigo.doAction(atacar, caballero))
+    val error = intercept[DefeatedUnitException](enemigo.doAction(atacar, caballero))
     assert(error.getMessage == "Goblin no tiene puntos de vida")
     assert(caballero.hpPoints == 100)
 
   test("Un mago negro sin vida no puede lanzar hechizos"):
     negro.hpPoints = 0
-    intercept[defeatedUnitException](negro.doAction(new Trueno("Trueno"), enemigo))
+    intercept[DefeatedUnitException](negro.doAction(new Trueno("Trueno"), enemigo))
     assert(negro.manaPoints == 50.0)
 
   test("Un mago blanco sin vida no puede lanzar hechizos"):
     blanco.hpPoints = 0
-    intercept[defeatedUnitException](blanco.doAction(new Curacion("Curacion"), caballero))
+    intercept[DefeatedUnitException](blanco.doAction(new Curacion("Curacion"), caballero))
     assert(blanco.manaPoints == 50.0)
 
   test("Una unidad sin vida no puede moverse"):
@@ -57,12 +57,12 @@ class UnidadDerrotadaTest extends munit.FunSuite:
     origen.addNeighbor(destino)
     origen.addUnit(enemigo)
     enemigo.hpPoints = 0
-    intercept[defeatedUnitException](enemigo.doAction(new Moverse("Moverse"), destino))
+    intercept[DefeatedUnitException](enemigo.doAction(new Moverse("Moverse"), destino))
     assert(origen.unitsInPanel.contains(enemigo))
 
   test("unidad derrotada no puede recibir ataque, y el mensaje explica el motivo"):
     enemigo.hpPoints = 0
-    val error = intercept[defeatedUnitException]{
+    val error = intercept[DefeatedUnitException]{
       caballero.doAction(atacar, enemigo)
     }
 
@@ -70,16 +70,16 @@ class UnidadDerrotadaTest extends munit.FunSuite:
 
   test("unidad derrotada no puede recibir Trueno, y no se gasta mana"):
     enemigo.hpPoints = 0
-    intercept[defeatedUnitException](negro.doAction(new Trueno("Trueno"), enemigo))
+    intercept[DefeatedUnitException](negro.doAction(new Trueno("Trueno"), enemigo))
     assert(negro.manaPoints == 50.0)
 
   test("personaje derrotado no puede ser curado"):
     caballero.hpPoints = 0
-    intercept[defeatedUnitException](blanco.doAction(new Curacion("Curacion"), caballero))
+    intercept[DefeatedUnitException](blanco.doAction(new Curacion("Curacion"), caballero))
     assert(caballero.hpPoints == 0)
     assert(blanco.manaPoints == 50.0)
 
   test("enemigo derrotado no puede ser purificado"):
     enemigo.hpPoints = 0
-    intercept[defeatedUnitException](blanco.doAction(new Purificacion("Purificacion"), enemigo))
+    intercept[DefeatedUnitException](blanco.doAction(new Purificacion("Purificacion"), enemigo))
     assert(blanco.manaPoints == 50.0)

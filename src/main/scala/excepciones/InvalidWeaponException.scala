@@ -7,4 +7,4 @@ package excepciones
  *
  * */
 
-class invalidWeaponException(message:String,cause:Throwable=null) extends InvalidActionException(message, cause)
+class InvalidWeaponException(message:String, cause:Throwable=null) extends InvalidActionException(message, cause)

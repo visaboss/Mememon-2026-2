@@ -3,7 +3,7 @@ package acciones
 import mapajuego.Panel
 import unidades.{Caballero, Enemigo, MagoBlanco, MagoNegro}
 import utilizables.{Daga, Varita}
-import excepciones.{insufficienteManaException,missingWeaponException, InvalidTargetException, InvalidActionException}
+import excepciones.{InsufficienteManaException,MissingWeaponException, InvalidTargetException, InvalidActionException}
 
 
 class TruenoTest extends munit.FunSuite:
@@ -40,13 +40,13 @@ class TruenoTest extends munit.FunSuite:
   test("Un mago con un arma no magica no puede lanzar Trueno"):
     val otro = new MagoNegro("Kuja", 60, 4, 40, 50)
     otro.slotArma = Some(new Daga("Filo", 30, 2, otro))
-    intercept[missingWeaponException](otro.doAction(trueno, enemigo))
+    intercept[MissingWeaponException](otro.doAction(trueno, enemigo))
     assert(enemigo.hpPoints == 100)
     assert(otro.manaPoints == 50.0)
 
   test("Un mago sin arma no puede lanzar Trueno"):
     val otro = new MagoNegro("Kuja", 60, 4, 40, 50)
-    intercept[missingWeaponException](otro.doAction(trueno, enemigo))
+    intercept[MissingWeaponException](otro.doAction(trueno, enemigo))
     assert(enemigo.hpPoints == 100)
 
   test("Un mago sin arma hace 0 de daño magico"):

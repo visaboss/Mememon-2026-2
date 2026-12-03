@@ -4,7 +4,7 @@ package acciones
 import unidades.{Caballero, Enemigo, MagoNegro}
 import utilizables.{Espada, Daga, Fortaleza}
 import mapajuego.Panel
-import excepciones.{InvalidActionException, missingWeaponException, InvalidTargetException}
+import excepciones.{InvalidActionException, MissingWeaponException, InvalidTargetException}
 
 
 class AtacarTest extends munit.FunSuite:
@@ -28,7 +28,7 @@ class AtacarTest extends munit.FunSuite:
     assert(enemy.hpPoints == 60)
 
   test("personaje sin arma no puede atacar"):
-    val error = intercept[missingWeaponException](knight.doAction(attack, enemy))
+    val error = intercept[MissingWeaponException](knight.doAction(attack, enemy))
     assert(error.getMessage == "artur necesita un arma para atacar")
     assert(enemy.hpPoints == 100)
 

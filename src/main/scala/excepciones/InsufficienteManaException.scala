@@ -8,4 +8,4 @@ package excepciones
  *
  * */
 
-class insufficienteManaException(message:String, cause: Throwable=null) extends InvalidActionException(message, cause)
+class InsufficienteManaException(message:String, cause: Throwable=null) extends InvalidActionException(message, cause)

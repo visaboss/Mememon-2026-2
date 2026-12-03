@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package acciones
 import unidades.{MagoBlanco, MagoNegro, Caballero, Enemigo}
 import utilizables.{Baston, Arco}
-import excepciones.{missingWeaponException, InvalidTargetException, InvalidActionException}
+import excepciones.{MissingWeaponException, InvalidTargetException, InvalidActionException}
 class CuracionTest extends munit.FunSuite:
   var curacion: Curacion = null
   var white: MagoBlanco = null
@@ -50,6 +50,6 @@ class CuracionTest extends munit.FunSuite:
   test("mago blanco sin arma magica no puede curar"):
     white.slotArma = Some(new Arco("D", 40, 3, white))
     knight.hpPoints = 50
-    intercept[missingWeaponException](white.doAction(curacion, knight))
+    intercept[MissingWeaponException](white.doAction(curacion, knight))
     assert(knight.hpPoints == 50)
     assert(white.manaPoints == 50.0)

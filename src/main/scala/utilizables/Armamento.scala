@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package utilizables
 import acciones.AbstractTarget
 import unidades.Personaje
-import excepciones.{invalidWeaponException}
+import excepciones.InvalidWeaponException
 
 abstract class Arma(override val nombre: String, val attackPoints: Int, val weight: Double, prop: Personaje) extends AbstractTarget,Utilizable:
   private var _owner: Personaje = prop
@@ -42,7 +42,7 @@ abstract class Arma(override val nombre: String, val attackPoints: Int, val weig
  
   override def equiparseEn(personaje: Personaje): Boolean =
     if !personaje.puedeEquipar(this) then
-      throw new invalidWeaponException(s"${personaje.nombre}, no puede equiparle por su clase")
+      throw new InvalidWeaponException(s"${personaje.nombre}, no puede equiparle por su clase")
     personaje.slotArma = Some(this)
     _owner=personaje
     true

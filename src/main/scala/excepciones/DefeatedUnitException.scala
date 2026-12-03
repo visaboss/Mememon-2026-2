@@ -9,4 +9,4 @@ package excepciones
  *
  * */
 
-class defeatedUnitException(message:String,cause:Throwable=null) extends InvalidActionException(message, cause)
+class DefeatedUnitException(message:String, cause:Throwable=null) extends InvalidActionException(message, cause)

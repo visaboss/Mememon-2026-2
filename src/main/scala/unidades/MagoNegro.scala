@@ -3,7 +3,7 @@ package unidades
 import acciones.{Accion, Meteorito, Target, Trueno}
 import utilizables.Arma
 
-class MagoNegro(nombre: String,hp: Int,defensa:Int,peso: Int,mana: Int) extends PersonajeMagico(nombre, hp, defensa, peso, mana):
+class MagoNegro(nombre: String,hp: Int,defensa:Int,peso: Int,mana: Int) extends AbstractPersonajeMagico(nombre, hp, defensa, peso, mana):
   override def acciones: List[Accion] =
     super.acciones ++ List(new Trueno("Trueno"), new Meteorito("Meteorito"))
 

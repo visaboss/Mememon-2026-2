@@ -43,3 +43,6 @@ class EspadaTest extends munit.FunSuite:
 
   test("espada no es arma magica"):
     assert(!espada.esMagica)
+
+  test("espada no tiene ataque magico"):
+    assert(espada.ataqueMagico == 0)

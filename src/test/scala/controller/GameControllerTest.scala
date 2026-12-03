@@ -226,3 +226,10 @@ class GameControllerTest extends munit.FunSuite:
       assert(!game.juegoTerminado)
       assert(game.ultimoMensaje == None)
       assert(game.unidadesEnJuego.isEmpty)
+
+  test("controlador conoce acciones de una unidad"):
+    val acciones = game.accionesDe(light)
+    assert(acciones.length==2)
+    assert(acciones(0).nombre =="Atacar")
+    assert(acciones(1).nombre =="Moverse")
+

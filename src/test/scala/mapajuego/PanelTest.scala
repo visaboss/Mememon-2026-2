@@ -60,3 +60,12 @@ class PanelTest extends munit.FunSuite:
     panel.addUnit(caballero)
     panel.quitarUnidad(caballero)
     assert(panel.unitsInPanel.isEmpty)
+    
+  test("Quitar de un panel una unidad que esta en otro no cambia su panel actual"):
+    val caballero = new Caballero("A", 100, 15, 70)
+    val otro = new Panel(5,5)
+    otro.addUnit(caballero)
+    panel.quitarUnidad(caballero)
+    assert(caballero.panelActual == Some(otro))
+    assert(otro.unitsInPanel.contains(caballero))
+    

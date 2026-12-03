@@ -13,6 +13,21 @@ class GameControllerTest extends munit.FunSuite:
   var light: Enemigo = null
   var medium: Enemigo = null
 
+  /** prepara partida de dos jugadores, bando con un caballero armado que
+   * juega primero, y bando opuesto con unidades indicadas.
+   */
+  def prepararPartida(enemys: List[Enemigo]): Caballero =
+    val heroe = new Caballero("Heroe", 100, 15, 5) // barra 5 + 0.5 * 2 = 6
+    heroe.slotArma = Some(new Espada("Espada", 50, 2, heroe))
+    val heroes = new Jugador("Heroes")
+    heroes.agregarUnidad(heroe)
+    val rivals = new Jugador("Enemigos")
+    for enemy <- enemys do
+      rivals.agregarUnidad(enemy)
+    game.agregarJugador(heroes)
+    game.agregarJugador(rivals)
+    heroe
+
   override def beforeEach(context: BeforeEach): Unit =
     game = new GameController()
     knight = new Caballero("A", 100, 15, 70)   // barra max 70
@@ -150,20 +165,7 @@ class GameControllerTest extends munit.FunSuite:
     assert(game.ultimoerror == None)
 
 
-    /** prepara partida de dos jugadores, bando con un caballero armado que
-     * juega primero, y bando opuesto con unidades indicadas.
-     */
-    def prepararPartida(enemys: List[Enemigo]): Caballero =
-      val heroe = new Caballero("Heroe", 100, 15, 5) // barra 5 + 0.5 * 2 = 6
-      heroe.slotArma = Some(new Espada("Espada", 50, 2, heroe))
-      val heroes = new Jugador("Heroes")
-      heroes.agregarUnidad(heroe)
-      val rivals = new Jugador("Enemigos")
-      for enemy <- enemys do
-        rivals.agregarUnidad(enemy)
-      game.agregarJugador(heroes)
-      game.agregarJugador(rivals)
-      heroe
+
 
     test("juego nuevo no esta terminado y no tiene mensaje"):
       assert(!game.juegoTerminado)
@@ -238,6 +240,45 @@ class GameControllerTest extends munit.FunSuite:
     val enemigos = new Jugador("Enemigos")
     game.update(enemigos, enemigos)
     game.update(heroes, heroes)
+    assert(game.juegoTerminado)
+    assert(game.ultimoMensaje == Some("Fin del juego: Enemigos fue derrotado"))
+
+
+  test("unidad derrotada sale de combate"):
+    val heroe = prepararPartida(List(light, medium))
+    game.siguienteTurno()
+    game.ejecutarAccion("Atacar", light)
+    assert(game.unidadesEnJuego == List(heroe, medium))
+
+  test("unidad derrotada no vuelve a tener turno"):
+    prepararPartida(List(light, medium))
+    game.siguienteTurno()
+    game.ejecutarAccion("Atacar", light)
+    assert(game.siguienteTurno() != Some(light))
+
+  test("partida completa: equipar, recibir un ataque y ganar"):
+    val heroe = new Caballero("Heroe", 100, 15, 5)
+    val espada = new Espada("Espada", 50, 2, heroe)
+    heroe.agregarUtilizable(espada)
+    val goblin = new Enemigo("Goblin", 30, 2, 10, 20)
+    val heroes = new Jugador("Heroes")
+    heroes.agregarUnidad(heroe)
+    val enemigos = new Jugador("Enemigos")
+    enemigos.agregarUnidad(goblin)
+    game.agregarJugador(heroes)
+    game.agregarJugador(enemigos)
+
+    assert(game.siguienteTurno() == Some(heroe))
+    assert(!game.ejecutarAccion("Atacar", goblin))
+    assert(game.ultimoerror == Some("Heroe necesita un arma para atacar"))
+    assert(game.ejecutarAccion("Equipar arma", espada))
+
+    assert(game.siguienteTurno() == Some(goblin))
+    assert(game.ejecutarAccion("Atacar", heroe))
+    assert(heroe.hpPoints == 95)
+
+    assert(game.siguienteTurno() == Some(heroe))
+    assert(game.ejecutarAccion("Atacar", goblin))
     assert(game.juegoTerminado)
     assert(game.ultimoMensaje == Some("Fin del juego: Enemigos fue derrotado"))
 

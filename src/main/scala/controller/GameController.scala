@@ -2,7 +2,6 @@ package cl.uchile.dcc
 package controller
 import acciones.{Accion, Target}
 import combate.Turnos
-import unidades.Unidad
 
 import excepciones.InvalidActionException
 import unidades.Unidad
@@ -83,6 +82,9 @@ class GameController extends Observer[Player]:
 
   def accionesDe(unidad: Unidad): List[Accion] = unidad.acciones
 
+  private def eliminarDerrotadas(): Unit =
+    for unidad <- turnos.unidadesEnBatalla do
+      if unidad.estaDerrotada then turnos.quitarUnidad(unidad)
 
   def ejecutarAccion(nombreAccion: String, objetivo: Target): Boolean =
     if terminado then
@@ -110,6 +112,7 @@ class GameController extends Observer[Player]:
           actual = None
           contadorTurnos += 1
           error = None
+          eliminarDerrotadas()
           if !terminado then
             mensaje = Some(s"${unidad.nombre} realizo $nombreAccion")
         }

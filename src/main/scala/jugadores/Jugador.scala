@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package jugadores
-import unidades.{Personaje, PersonajeMagico, Unidad}
+import unidades.{Unidad}
 import scala.collection.mutable
 import observer.{BaseSubject, Observer, Subject}
 

@@ -4,17 +4,21 @@ import acciones.{Accion, Target}
 import combate.Turnos
 
 import excepciones.InvalidActionException
+import fabricas.FabricaPersonaje
 import unidades.Unidad
 
-import jugadores.Player
+import jugadores.{Player, Jugador}
 import observer.{Observer, Subject}
 import scala.collection.mutable
+import scala.util.Random
 /**
   * Controlador principal del juego.
   * En esta clase debes implementar la lógica que conecta las distintas
   * entidades de tu modelo, maneja los turnos, y ejecuta las acciones.
+ *
+ * @param azar generador de numeros aleatorios con que se elige fabrica de cada personaje
   */
-class GameController extends Observer[Player]:
+class GameController(azar : Random = new Random()) extends Observer[Player]:
   private var turnos: Turnos = new Turnos()
   private var actual: Option[Unidad] = None
   private var contadorTurnos: Int = 0
@@ -58,6 +62,37 @@ class GameController extends Observer[Player]:
       terminado = true
       actual = None
       mensaje = Some(s"Fin del juego: ${response.nombre} fue derrotado")
+
+  /** Inicia una partida nueva con dos bandos creados al azar por las fabricas de personajes
+   *
+   * Primero reinicia el juego Luego, para cada bando elige al azar una de las fabricas recibidas
+   * por cada unidad,fabrica entrega el personaje con su vida, mana, arma y pociones al azar.
+   * luego agrega ambos bandos a partida, asi controlador queda suscrito a ellos
+   *
+   * @param unidadesPorBando cuantas unidades tiene cada bando
+   * @param fabricas         las fabricas de personajes entre las que se elige al azar
+   * @return los dos bandos creados, en orden, "Jugador 1" y "Jugador 2"
+   * @throws IllegalArgumentException si unidadesPorBando es menor que 1 o si no hay fabricas
+   */
+  def iniciarPartidaAleatoria(unidadesPorBando: Int, fabricas: List[FabricaPersonaje]): List[Jugador] =
+    if unidadesPorBando < 1 then
+      throw new IllegalArgumentException("Cada bando necesita al menos una unidad")
+    if fabricas.isEmpty then
+      throw new IllegalArgumentException("Se necesita al menos una fabrica de personajes")
+    reiniciar()
+    val bandos = List(crearBando("Jugador 1", unidadesPorBando, fabricas),
+      crearBando("Jugador 2", unidadesPorBando, fabricas))
+    for bando <- bandos do
+      agregarJugador(bando)
+    bandos
+
+  /** Crea un bando con la cantidad indicada de personajes, cada uno de una fabrica elegida al azar */
+  private def crearBando(nombre: String, cantidad: Int, fabricas: List[FabricaPersonaje]): Jugador =
+    val bando = new Jugador(nombre)
+    for i <- 1 to cantidad do
+      val fabrica = fabricas(azar.nextInt(fabricas.length))
+      bando.agregarUnidad(fabrica.crear(s"Unidad $i de $nombre"))
+    bando
 
 
   def agregarUnidad(unidad: Unidad): Unit =

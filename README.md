@@ -31,3 +31,14 @@ El trabajo a lo largo del semestre será evaluado principalmente en base a los s
 1. Lean detenidamente el enunciado principal del proyecto.
 2. Exploren este código base. Encontrarán una clase inicial `GameController` en el paquete `controller` desde la cual podrán comenzar a articular su lógica.
 3. Asegúrense de usar herramientas de control de versiones (Git) de manera constante, documentando adecuadamente sus avances mediante *commits*.
+
+DECISIONES Y SUPUESTOS
+
+1.Daño ataque - defensa, si no es positivo, el objeto, no pierde vida, vida no baja de 0
+2.Empates en los turnos: Juega primero la unidad que se agrego antes
+3.Unidades Derrotadas: no pueden actuar ni recibir acciones, y salen del programador de turnos.
+4.Hechizos:requieren un arma magica equipada. fuerza magica aumenta en 50% el proximo hechizo.
+5.Topes:curar no superala vida maxima y para mana lo mismo, pocion no supera cantidad de mana maxima
+6.Movimiento: solo a un panel aledaño |dx| |dy| = 1
+7.desequipar: desEquiparArma(), metodo del personaje, no una accion de turno, arma vuelve a inventario  par poder equiparla otra vez
+8.Bandos aleatorios: magos reciben armas magicas, para que puedan lanzar hechizos y personjes comunes solo pociones comunes
